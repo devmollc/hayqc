@@ -281,3 +281,13 @@ def test_recording_from_the_board_returns_the_updated_card(client, staff_user, r
     assert b"st-fail" in res.content and b"500 on save" in res.content
     result = case.results.get()
     assert result.tester == staff_user and result.notes == "500 on save"
+
+
+def test_staff_can_create_a_token_from_the_nav_and_get_the_mcp_command(client, staff_user):
+    client.force_login(staff_user)
+    tokens_url = reverse("testbench:tokens")
+    assert f'href="{tokens_url}"' in client.get(reverse("testbench:index")).content.decode()
+    body = client.post(tokens_url, {"name": "Claude"}).content.decode()
+    token = ApiToken.objects.get(user=staff_user)
+    assert token.name == "Claude"
+    assert "claude mcp add --scope user --transport http hayqc" in body and "/mcp" in body

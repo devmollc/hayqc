@@ -269,6 +269,7 @@ def tokens(request):
         "tokens": request.user.api_tokens.all(),
         "raw_token": raw_token,
         "api_root": settings.SITE_URL.rstrip("/") + reverse("testbench-api-apps"),
+        "mcp_url": settings.SITE_URL.rstrip("/") + "/mcp",
     }
     return render(request, "testbench/tokens.html", context)
 

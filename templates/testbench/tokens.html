@@ -7,7 +7,7 @@
       <div>
         <div class="eyebrow"><a href="{% url 'testbench:index' %}">Manual QC</a></div>
         <h1>API tokens</h1>
-        <div class="sub">A token acts as you. Give one to Claude or a script to read and edit test suites through <code>/api/</code> — see docs/TESTBENCH.md. Delete a token to revoke it.</div>
+        <div class="sub">A token acts as you. Claude's MCP server (<code>/mcp</code>) and the REST API (<code>/api/</code>) both sign in with one — see <a href="{% url 'help' %}#mcp">Help</a>. Delete a token to revoke it.</div>
       </div>
     </div>
   </header>
@@ -16,7 +16,10 @@
     <div class="panel panel-pad">
       <h3>New token — copy it now</h3>
       <p class="token">{{ raw_token }}</p>
-      <p class="hint">This is the only time it is shown. Check it works:</p>
+      <p class="hint">This is the only time it is shown. Connect Claude Code to the MCP server:</p>
+      <pre class="snippet">claude mcp add --scope user --transport http hayqc {{ mcp_url }} \
+  --header "Authorization: Bearer {{ raw_token }}"</pre>
+      <p class="hint">Or check it against the REST API:</p>
       <pre class="snippet">curl -H "Authorization: Bearer {{ raw_token }}" {{ api_root }}</pre>
     </div>
     {% endif %}
