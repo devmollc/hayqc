@@ -68,6 +68,11 @@ The app ships as one Docker image (`Dockerfile`): it runs `migrate`, then gunico
 uvicorn workers on `config.asgi:application`. Provide Postgres and the environment
 variables below; `.env.example` lists every variable the app reads.
 
+Pushing to the `test` branch runs `.github/workflows/deploy-test.yml`: CI, then build the
+image to GHCR and run the `TEST_DEPLOY_COMMAND` repository variable on `TEST_SERVER_HOST`
+over SSH (`SERVER_USER`, secret `TEST_SERVER_SSH_KEY`). Drop the workflow if you deploy
+another way.
+
 - Required in production: `SECRET_KEY`, `ALLOWED_HOSTS` (the serving host, plus
   `localhost` for a container health check), `CSRF_TRUSTED_ORIGINS`, `ADMIN_DOMAIN`
   (the serving host; `/mcp` only answers on it), `SITE_URL`, the `DATABASE_*` variables,
