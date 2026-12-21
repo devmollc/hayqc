@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hayqc
+      POSTGRES_USER: hayqc
+      POSTGRES_PASSWORD: hayqc
+    ports:
+      - "5533:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
